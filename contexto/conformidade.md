@@ -19,6 +19,9 @@ Fonte do Eduardo: nota de conformidade em `agente-trafego-pago/docs/roteiros-vid
 - "Antes e depois" em anúncio sem validação do responsável da clínica. Foi usado em vídeos de follow-up por WhatsApp da clínica do Dr. Thiago, mas isso **não** autoriza uso em anúncio.
 - Inventar credencial: número de procedimentos, anos de experiência, formação. Só o que o médico comprovar (o vídeo institucional da clínica cita números que **precisam ser comprováveis**).
 
+### 1.1 Quando o público é o médico (B2B) (2026-12-01)
+As regras da seção 1 protegem a **comunicação ao paciente**. Em e-mail, anúncio ou mensagem **escrita para médicos** (prospecção do serviço de tráfego do Eduardo, MedNexus, Império Médico), o público é o profissional. Nesses casos **não aplicar** alertas de CFM sobre o texto (ex.: "CRM não é seu número do Conselho!" foi aprovado sem ressalva pelo Eduardo). Continuam valendo: sem promessa garantida de resultado, prova real e autorizada (caso, print de dashboard de cliente), e as regras do Meta quando for anúncio. **Não inserir avisos de conformidade que o Eduardo já dispensou.**
+
 ## 2. Políticas de anúncio do Meta (resumo operacional) `[VALIDAR]`
 
 - **Atributos pessoais:** não afirmar nem sugerir que você sabe algo sensível sobre a pessoa (saúde, condição física, finanças, endividamento, orientação). Evitar "Você está acima do peso?", "Sua gordura localizada te incomoda?" como afirmação direta ao leitor. Preferir descrever o tema em terceira pessoa ou como pergunta neutra ("Gordura localizada é uma das queixas mais comuns na consulta."). Esse é um ponto de risco real: os vídeos de follow-up da clínica usam "te incomoda?" **em WhatsApp, não em anúncio**.

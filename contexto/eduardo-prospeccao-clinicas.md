@@ -24,7 +24,7 @@ E-mail frio/morno para médicos → CTA único para **agendar o Diagnóstico de 
 Status (2026-12-01): e-mail 01 escrito pelo Eduardo (não alterar); 02, 03 e 04 redigidos no Google Doc "Copy Emails" a partir dos temas 2, 3 e 4. Faltam os temas 5 a 8.
 
 ## 4. Decisões do Eduardo (2026-12-01)
-- **Tema 3 ("CRM não é seu número do Conselho!")**: sem ressalva de conformidade. Usar como está.
+- **Tema 3 ("CRM não é seu número do Conselho!")**: sem ressalva de conformidade. Usar como está. (Regra geral para público médico em `conformidade.md` 1.1.)
 - **Tema 7 (resultado de cirurgião plástico)**: o Eduardo fornece o caso quando chegar nele. Até lá, escrever com `[CASO: aguardando do Eduardo]`; não inventar resultado.
 - **Tema 8 ("Consultório Milionário")**: **não é promessa de renda**, é um passo a passo para chegar lá. Manter o título e **estruturar como método em 5 etapas**. Não reescrever nem suavizar.
 
@@ -42,4 +42,6 @@ Status (2026-12-01): e-mail 01 escrito pelo Eduardo (não alterar); 02, 03 e 04 
 - Prova: só relatório real, caso autorizado, números reais.
 
 ## 7. Pendências
+- **Autorização do Dr. Thiago** para usar o print do dashboard dele (nome, logo e números reais) no e-mail 01 e em novos e-mails, ou borrar nome e valores. O print mostra gasto, vendas e faturamento reais da clínica.
+- Exemplo do e-mail 02 usa números hipotéticos (R$ 8 e R$ 20); trocar por caso real autorizado se o Eduardo quiser.
 Link de agendamento do diagnóstico; imagem do relatório exemplo; caso do cirurgião plástico (tema 7); canal de envio e cadência entre os e-mails; se o E01 já foi enviado e como performou.

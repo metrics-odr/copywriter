@@ -106,6 +106,14 @@ Ao longo do trabalho o Eduardo vai pedir para eu "aprender", "salvar" ou "atuali
 7. **Cliente novo:** copiar `contexto/clientes/_modelo.md`, preencher só o que é fato, listar o resto em pendências e incluir no índice `contexto/clientes/README.md`.
 8. **Exemplos que performaram** entram em uma seção "Exemplos aprovados" do manual do canal, com a métrica que provou. Sem métrica, não entra como aprovado.
 
+## 5.1 Trabalhando em documentos do Eduardo (Google Docs) (2026-12-01)
+
+1. **Não mexer no que ele já escreveu.** Preencher só os campos vazios. Texto, título, subtítulo e formatação dele ficam intactos, mesmo que eu ache que dá para melhorar: sugerir no chat, não editar. Confirmar ao final que o texto dele não mudou.
+2. **Editar no mesmo documento, mesmo link.** O conector do Drive não edita arquivo que não criou (`canEdit: false`). É preciso o conector do **Google Docs** ativo no chat; sem ele, perguntar ao Eduardo em vez de criar outro arquivo.
+3. **Processo:** `get_file_metadata` → `read_doc` (pegar índices e `revisionId`) → um único `update_doc` com `requiredRevisionId`, inserções do **índice maior para o menor** → reler com `read_file_content` (`includeComments: true`) para conferir. Espelhar o formato do que já existe (no doc de e-mails: `Título` / `Subtítulo` / `Corpo`, espaçamento de 12 pt, negrito nas palavras-chave, assinatura igual à do e-mail 01).
+4. **Imagens dentro do Doc:** a leitura de texto não mostra. Exportar em PDF com `download_file_content` (`application/pdf`) e abrir o PDF com Read para ver.
+5. **Exemplo numérico inventado vira hipótese explícita** ("Imagine duas campanhas..."). Dado real de cliente só com autorização.
+
 ## 6. Privacidade e segurança
 
 - Este repositório pode ser público. **Nunca gravar:** tokens, senhas, IDs de conta de anúncios, IDs de planilha, telefones, e-mails, dados de pacientes ou de compradores, faturamento de cliente, links de acesso privado.

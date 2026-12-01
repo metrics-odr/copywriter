@@ -24,6 +24,15 @@ Inferido em 2026-12-01 da landing page do Método ODR (texto do próprio Eduardo
 
 **Formato que ele usa:** kicker curto acima do título, título como afirmação, subtítulo que explica o mecanismo, bullets de dor, depois a virada ("Você não precisa de X. Você precisa de Y.").
 
+### 1.1 Amostra real de e-mail do Eduardo (2026-12-01)
+Fonte: e-mail 01 da prospecção de clínicas (ver `eduardo-prospeccao-clinicas.md`). Complementa e **corrige** a hipótese acima para e-mail:
+- Abertura "Olá, Dr(a)." seguida de **pergunta que expõe a dor** (não afirmação).
+- Frases curtas, uma ideia por parágrafo, **negrito em 1 a 2 palavras-chave** por parágrafo (`quantos pacientes`, `diagnóstico gratuito`).
+- Fala em 1ª pessoa do singular ("busco construir para meus clientes", "eu gostaria de fazer").
+- Fecho com pergunta de convite ("Faz sentido conversarmos?") + **um único CTA** + "Atenciosamente," + assinatura (nome em negrito, descrição curta, Instagram, site). **Usar "Atenciosamente," em e-mail de prospecção**; a regra de evitar fórmulas formais vale para WhatsApp e anúncio.
+- Sem emoji, sem exclamação no corpo (só no CTA).
+- Prova = imagem de um relatório real, comentada em uma linha.
+
 ## 2. Fazer e não fazer
 
 **Fazer**

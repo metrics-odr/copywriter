@@ -74,6 +74,10 @@ CHECAGEM:
 ```
 UTM padrão: `utm_source=email&utm_medium=<sequência>&utm_campaign=<campanha>&utm_content=<id-do-email>`.
 
+## 7.1 E-mail de prospecção B2B (serviço do Eduardo para clínicas) (2026-12-01)
+Formato do documento "Copy Emails": cada e-mail tem `Título`, `Subtítulo` e `Corpo`. Modelo: o e-mail 01 do Eduardo (não alterar). Estrutura de 6 a 8 parágrafos curtos: saudação "Olá, Dr(a)." → pergunta ou cena que expõe a dor → tese (uma ideia) → mecanismo em 1 a 2 linhas → "eu monto isso para meus clientes" + prova → oferta do **diagnóstico gratuito** → "Faz sentido conversarmos?" → CTA único → assinatura. Contexto completo em `contexto/eduardo-prospeccao-clinicas.md`.
+Recurso recorrente de coerência: cada e-mail ataca **uma métrica de vaidade** (relatório genérico, custo por mensagem, falta de CRM) e leva à mesma conclusão: custo por **paciente** que fechou.
+
 ## 8. Checklist
 
 - [ ] Uma tese em até 12 palavras? Uma ação só?

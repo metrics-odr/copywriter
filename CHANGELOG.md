@@ -4,6 +4,7 @@ Uma linha por atualização. Formato: `AAAA-MM-DD | arquivo | o que mudou`.
 
 | Data | Arquivo | Mudança |
 |---|---|---|
+| 2026-12-01 | `CLAUDE.md`, `contexto/conformidade.md`, `contexto/tom-de-voz.md`, `copy/emails.md`, `contexto/eduardo-prospeccao-clinicas.md` | Aprendizados: não alterar texto do Eduardo e fluxo de edição no Google Docs; conformidade para público médico (B2B) sem alertas dispensados; amostra de voz do e-mail 01; formato de e-mail de prospecção; pendência de autorização do print do Dr. Thiago. |
 | 2026-12-01 | `contexto/eduardo-prospeccao-clinicas.md` | E-mails 02, 03 e 04 da prospecção redigidos no Google Doc; e-mail 01 do Eduardo mantido intacto. |
 | 2026-12-01 | `contexto/eduardo-prospeccao-clinicas.md`, `CLAUDE.md` | Funil de prospecção de clínicas (Doc "Copy Emails") e decisões: tema 3 sem ressalva; tema 7 aguarda caso do Eduardo; tema 8 mantido como passo a passo de 5 etapas. |
 | 2026-12-01 | `.claude/skills/*`, `CLAUDE.md` | Skills por tipo de copy (anúncios, WhatsApp marketing/utility, e-mail, página, VSL, legenda, Google Search), skill `persuasao` (gatilhos mentais, armas de Cialdini, frameworks) e `copy-preflight`. Regra-mestra: consultar os documentos-chave antes de toda peça. |
