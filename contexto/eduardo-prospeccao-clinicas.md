@@ -21,7 +21,7 @@ E-mail frio/morno para médicos → CTA único para **agendar o Diagnóstico de 
 7. Dr(a), veja o resultado deste Cirurgião Plástico
 8. 5 Etapas para ter um Consultório Milionário
 
-Status: e-mail 01 escrito; 02 só com título e subtítulo; 03 e 04 em branco.
+Status (2026-12-01): e-mail 01 escrito pelo Eduardo (não alterar); 02, 03 e 04 redigidos no Google Doc "Copy Emails" a partir dos temas 2, 3 e 4. Faltam os temas 5 a 8.
 
 ## 4. Decisões do Eduardo (2026-12-01)
 - **Tema 3 ("CRM não é seu número do Conselho!")**: sem ressalva de conformidade. Usar como está.
