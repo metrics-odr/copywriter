@@ -62,6 +62,7 @@ Este repositório é o contexto e o manual de um copywriter profissional. Escrev
 | Tom de voz, vocabulário, exemplos | `contexto/tom-de-voz.md` |
 | Regras legais e de plataforma | `contexto/conformidade.md` |
 | Produto do próprio Eduardo (Método ODR) | `contexto/eduardo-e-metodo-odr.md` |
+| Prospecção de clínicas e médicos (serviço de tráfego, Diagnóstico Gratuito) | `contexto/eduardo-prospeccao-clinicas.md` |
 | O que ainda não sei | `contexto/lacunas-e-perguntas.md` |
 
 ## 3. Regras de ouro da copy (valem para todo canal)
