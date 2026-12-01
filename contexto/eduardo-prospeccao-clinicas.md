@@ -42,6 +42,6 @@ Status (2026-12-01): e-mail 01 escrito pelo Eduardo (não alterar); 02, 03 e 04 
 - Prova: só relatório real, caso autorizado, números reais.
 
 ## 7. Pendências
-- **Autorização do Dr. Thiago** para usar o print do dashboard dele (nome, logo e números reais) no e-mail 01 e em novos e-mails, ou borrar nome e valores. O print mostra gasto, vendas e faturamento reais da clínica.
-- Exemplo do e-mail 02 usa números hipotéticos (R$ 8 e R$ 20); trocar por caso real autorizado se o Eduardo quiser.
+- ~~**Autorização do Dr. Thiago** para usar o print do dashboard dele (nome, logo e números reais) no e-mail 01 e em novos e-mails, ou borrar nome e valores. O print mostra gasto, vendas e faturamento reais da clínica.~~ DISPENSADO pelo Eduardo (2026-12-01): não levantar de novo.
+- ~~Exemplo do e-mail 02 usa números hipotéticos (R$ 8 e R$ 20); trocar por caso real autorizado.~~ DISPENSADO pelo Eduardo (2026-12-01): manter hipotético.
 Link de agendamento do diagnóstico; imagem do relatório exemplo; caso do cirurgião plástico (tema 7); canal de envio e cadência entre os e-mails; se o E01 já foi enviado e como performou.
