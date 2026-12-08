@@ -17,7 +17,7 @@ Leitura rápida para quem for diagramar:
 | Cliente | Luma Chat, produto do próprio Eduardo (SaaS de atendimento, CRM e automação para WhatsApp pela API oficial da Meta). Ver `contexto/clientes/luma-chat.md` |
 | Funil / etapa | Anúncio (Meta) ou link → **esta página** → lista de espera. Uma ação só |
 | Temperatura | Fria a morna. Já vende pelo WhatsApp e conhece o problema; talvez já use CRM, ferramenta de disparo ou planilha |
-| Ação desejada | **Entrar na lista de espera** (`{URL_LISTA_DE_ESPERA}`). Decisão do Eduardo, 2026-12-08 |
+| Ação desejada | **Entrar na lista de espera** (`https://lumachat-crm.vercel.app/login`). Decisão do Eduardo, 2026-12-08 |
 | Oferta | Acesso por lista de espera. **Nenhum preço, plano ou condição aparece na página** (decisão do Eduardo) |
 | Público principal | Todos que precisam de CRM e de API oficial do WhatsApp, sem segmento exclusivo (decisão do Eduardo) |
 | Prova | Sem prova social e sem vídeo (decisão do Eduardo). A prova é o **produto na tela**; a autoridade aparece só em texto, com dado da LP do ODR |
@@ -555,7 +555,7 @@ Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApp
 
 ---
 
-## 5. LISTA DE CTAs (todos levam a `{URL_LISTA_DE_ESPERA}`)
+## 5. LISTA DE CTAs (todos levam a `https://lumachat-crm.vercel.app/login`)
 
 | Posição | Texto | `data-cta` |
 |---|---|---|
@@ -576,7 +576,7 @@ Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApp
 
 ## 6. NOTAS DE RASTREIO E PARÂMETROS DE URL
 
-**Regra (decisão do Eduardo):** todo botão com `data-cta` monta o próprio link com o destino `{URL_LISTA_DE_ESPERA}` **mais todos os parâmetros da URL atual da página** (`utm_*`, `fbclid`, `gclid` e qualquer outro). Se o destino já tiver um parâmetro, o do destino prevalece. Vale para o cabeçalho, as 12 dobras e a barra mobile. Sugestão de implementação (JS simples, sem biblioteca):
+**Regra (decisão do Eduardo):** todo botão com `data-cta` monta o próprio link com o destino `https://lumachat-crm.vercel.app/login` **mais todos os parâmetros da URL atual da página** (`utm_*`, `fbclid`, `gclid` e qualquer outro). Se o destino já tiver um parâmetro, o do destino prevalece. Vale para o cabeçalho, as 12 dobras e a barra mobile. Sugestão de implementação (JS simples, sem biblioteca):
 
 ```html
 <script>
@@ -590,7 +590,7 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
 </script>
 ```
 
-- Se a lista de espera for um formulário em outro endereço, os parâmetros chegam na URL dele. O formulário precisa de **campos ocultos** (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`) para gravá-los junto do cadastro.
+- O destino é a tela de login do app. Os parâmetros chegam na URL, mas **o app ainda não os grava no cadastro** (ver seção 9).
 - Evento `cta_click` com o parâmetro `position` (valor de `data-cta`). Eventos de rolagem a 25, 50, 75 e 100%. Evento `faq_open` com o número da pergunta.
 - Pixel da Meta: `ViewContent` ao carregar a página; `Lead` quando o cadastro na lista de espera for concluído (disparado na página de destino ou de obrigado).
 
@@ -635,7 +635,7 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
 **Aplicadas nesta versão:** lista de espera como única ação; nenhum preço; equipe de atendentes como recurso; público amplo (todos que precisam de CRM e API oficial); automações e transmissões tratadas como funcionando; coexistência provada com número real; sem vídeo, sem foto, sem prova social; rodapé sem contato, razão social ou CNPJ; botões repassam todos os parâmetros da URL; sem concorrentes por nome; sem IA; texto do login do app fica como está.
 
 **Ainda depende de você ou do time:**
-1. `{URL_LISTA_DE_ESPERA}`: endereço do formulário da lista de espera, com campos ocultos para UTM e `fbclid` (seção 6).
+1. `https://lumachat-crm.vercel.app/login`: endereço do formulário da lista de espera, com campos ocultos para UTM e `fbclid` (seção 6).
 2. **Atendentes:** a página promete equipe atendendo e distribuição de leads. No app, o convite de membros ainda aparece como planejado. Entregar antes de a lista começar a ser liberada.
 3. O que o formulário pede (sugestão: nome, WhatsApp e e-mail) e como a pessoa é avisada quando o acesso abrir.
 
