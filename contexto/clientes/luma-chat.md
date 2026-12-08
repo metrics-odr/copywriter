@@ -59,12 +59,12 @@ A do Eduardo (ver `contexto/tom-de-voz.md`): direto, específico, honesto sobre 
 - Automações e transmissões: tratar como funcionando.
 - Coexistência provada com número real. Não gerar objeção: não mencionar Tech Provider; conexão apresentada como guiada.
 - Sem vídeo, sem foto, sem prova social. Sem IA e sem API pública em peça pública. Sem citar concorrentes.
-- Rodapé sem e-mail, razão social, CNPJ. Botões repassam todos os parâmetros da URL (UTM, fbclid etc.).
+- Rodapé sem e-mail, razão social, CNPJ. Botões **sem** parâmetros de URL (decisão final, 2026-12-08; SUPERADO o repasse de UTM).
 - Texto de login do app: não alterar.
 SUPERADO (2026-12-08): "criar conta direto", "sem cobrança no lançamento" como argumento e "IA no plano" (itens da primeira versão da página).
 
 ## 7.1 Pendências
-Texto do botão x tela de login (opção A ou B); gravar UTM no cadastro. Convite de atendentes: Eduardo disse que não é problema (2026-12-08), a página mantém a promessa de equipe.
+Texto do botão x tela de login (opção A ou B). Convite de atendentes: Eduardo disse que não é problema (2026-12-08), a página mantém a promessa de equipe.
 
 ## 8. Histórico
 - 2026-12-08: arquivo criado a partir da leitura do repositório `luma-chat` para a página de vendas.

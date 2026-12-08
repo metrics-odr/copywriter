@@ -574,25 +574,12 @@ Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApp
 | Dobra 12 | Quero entrar na lista de espera | `d12-final` |
 | Barra mobile | Quero entrar na lista de espera | `bar-mobile` |
 
-## 6. NOTAS DE RASTREIO E PARÂMETROS DE URL
+## 6. NOTAS DE RASTREIO
 
-**Regra (decisão do Eduardo):** todo botão com `data-cta` monta o próprio link com o destino `https://lumachat-crm.vercel.app/login` **mais todos os parâmetros da URL atual da página** (`utm_*`, `fbclid`, `gclid` e qualquer outro). Se o destino já tiver um parâmetro, o do destino prevalece. Vale para o cabeçalho, as 12 dobras e a barra mobile. Sugestão de implementação (JS simples, sem biblioteca):
+**Decisão do Eduardo (2026-12-08): os botões NÃO repassam parâmetros de URL.** Cada botão é um link simples para `https://lumachat-crm.vercel.app/login`, sem script que copie `utm_*`, `fbclid` ou outro parâmetro da página.
 
-```html
-<script>
-document.querySelectorAll('[data-cta]').forEach(function (a) {
-  var d = new URL(a.getAttribute('href'), location.href);
-  new URLSearchParams(location.search).forEach(function (v, k) {
-    if (!d.searchParams.has(k)) d.searchParams.set(k, v);
-  });
-  a.href = d.toString();
-});
-</script>
-```
-
-- O destino é a tela de login do app. Os parâmetros chegam na URL, mas **o app ainda não os grava no cadastro** (ver seção 9).
 - Evento `cta_click` com o parâmetro `position` (valor de `data-cta`). Eventos de rolagem a 25, 50, 75 e 100%. Evento `faq_open` com o número da pergunta.
-- Pixel da Meta: `ViewContent` ao carregar a página; `Lead` quando o cadastro na lista de espera for concluído (disparado na página de destino ou de obrigado).
+- Pixel da Meta: `ViewContent` ao carregar a página. A conversão (cadastro) acontece no app e não é medida por esta página.
 
 ---
 
@@ -632,10 +619,10 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
 
 ## 9. DECISÕES DO EDUARDO (2026-12-08) E O QUE AINDA DEPENDE DELE
 
-**Aplicadas nesta versão:** lista de espera como única ação; nenhum preço; equipe de atendentes como recurso; público amplo (todos que precisam de CRM e API oficial); automações e transmissões tratadas como funcionando; coexistência provada com número real; sem vídeo, sem foto, sem prova social; rodapé sem contato, razão social ou CNPJ; botões repassam todos os parâmetros da URL; sem concorrentes por nome; sem IA; texto do login do app fica como está.
+**Aplicadas nesta versão:** lista de espera como única ação; nenhum preço; equipe de atendentes como recurso; público amplo (todos que precisam de CRM e API oficial); automações e transmissões tratadas como funcionando; coexistência provada com número real; sem vídeo, sem foto, sem prova social; rodapé sem contato, razão social ou CNPJ; botões sem parâmetros de URL; sem concorrentes por nome; sem IA; texto do login do app fica como está.
 
 **Ainda depende de você ou do time:**
-1. `https://lumachat-crm.vercel.app/login`: endereço do formulário da lista de espera, com campos ocultos para UTM e `fbclid` (seção 6).
+1. **Destino = tela de login do app.** O botão diz "lista de espera", mas a tela é de login e cadastro. Decidir o texto do botão (opção A "Quero criar minha conta" ou B, cadastro próprio).
 2. **Atendentes:** a página promete equipe e distribuição de leads. O convite de membros ainda é planejado no app; o Eduardo confirmou que não há problema (2026-12-08).
 3. O que o formulário pede (sugestão: nome, WhatsApp e e-mail) e como a pessoa é avisada quando o acesso abrir.
 
