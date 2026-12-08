@@ -13,5 +13,6 @@ Um arquivo por cliente relevante. Os menores ficam juntos em `outros.md`. Novo c
 | Luana Ferreira (Negócio com Alma) | Infoproduto high ticket | Sessão Estratégica | [luana-ferreira.md](luana-ferreira.md) |
 | Marcelo, Secre, Maya Massafera, Made in Colors, Dany Sakugawa, Guto Galamba, AnaGrow | Variados | Variados | [outros.md](outros.md) |
 | Eduardo (Método ODR) | Produto próprio | LP + checkout Kiwify + upsell | [../eduardo-e-metodo-odr.md](../eduardo-e-metodo-odr.md) |
+| Luma Chat | SaaS próprio (CRM e atendimento WhatsApp oficial) | Anúncio → página de vendas → criar conta | [luma-chat.md](luma-chat.md) |
 
 Regra: nada de ID de conta, telefone, planilha ou dado financeiro nestes arquivos (ver `CLAUDE.md`, seção 6).
