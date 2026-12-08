@@ -1,9 +1,9 @@
 # Luma Chat: página de vendas (copy + instruções para o web designer)
 
-Versão 1 · 2026-12-08 · Autor da copy: Claude para o Eduardo Mezzavilla.
+Versão 2 · 2026-12-08 · Autor da copy: Claude para o Eduardo Mezzavilla.
 
 Leitura rápida para quem for diagramar:
-- `[CONFIRMAR: ...]` é dado que o Eduardo ainda precisa validar. Não publicar sem resolver.
+- Versão 2 (2026-12-08) incorpora as decisões do Eduardo (seção 9).
 - `NOTA VISUAL` é instrução para o web designer. Não é texto da página.
 - `PONTE` é texto da página: a frase que fecha uma dobra e abre a seguinte (o fio condutor).
 - Todo texto marcado `H1`, `H2`, `H3`, `CORPO`, `BULLETS`, `CTA` entra na página exatamente como está.
@@ -15,13 +15,13 @@ Leitura rápida para quem for diagramar:
 | Item | O que assumi |
 |---|---|
 | Cliente | Luma Chat, produto do próprio Eduardo (SaaS de atendimento, CRM e automação para WhatsApp pela API oficial da Meta). Ver `contexto/clientes/luma-chat.md` |
-| Funil / etapa | Anúncio (Meta) ou link → **esta página** → criar conta no app. Uma ação só |
+| Funil / etapa | Anúncio (Meta) ou link → **esta página** → lista de espera. Uma ação só |
 | Temperatura | Fria a morna. Já vende pelo WhatsApp e conhece o problema; talvez já use CRM, ferramenta de disparo ou planilha |
-| Ação desejada | **Criar conta** (`{URL_CRIAR_CONTA}`) `[CONFIRMAR: criar conta direto, lista de espera ou demonstração?]` |
-| Oferta | Sem cobrança no lançamento, sem limite de contatos, conversas ou números (decisão do MVP, ADR 0004). Sem preço, sem plano `[CONFIRMAR até quando e o que acontece depois]` |
-| Público principal | Quem vende pelo WhatsApp com lead de anúncio: infoprodutos, serviços, clínicas e negócios locais `[CONFIRMAR]` |
-| Prova | Não há usuário, depoimento nem número de uso. A prova é o **produto na tela** e a autoridade do Eduardo (dado da LP do ODR). Sem depoimento inventado |
-| Honestidade de MVP | A página vende só o que existe hoje. IA, convite de atendentes e API pública **não** aparecem como disponíveis (ver seção 14) |
+| Ação desejada | **Entrar na lista de espera** (`{URL_LISTA_DE_ESPERA}`). Decisão do Eduardo, 2026-12-08 |
+| Oferta | Acesso por lista de espera. **Nenhum preço, plano ou condição aparece na página** (decisão do Eduardo) |
+| Público principal | Todos que precisam de CRM e de API oficial do WhatsApp, sem segmento exclusivo (decisão do Eduardo) |
+| Prova | Sem prova social e sem vídeo (decisão do Eduardo). A prova é o **produto na tela**; a autoridade aparece só em texto, com dado da LP do ODR |
+| Escopo do que se promete | A página não cita IA nem API pública. Equipe de atendentes entra como recurso do produto, por decisão do Eduardo (ver seção 9) |
 | Big idea | **Cada conversa do WhatsApp nasce com etapa, histórico e origem.** Nada some, e você sabe de qual anúncio veio |
 | Nível de consciência | Problema/solução conhecidos. Estrutura: PAS na abertura, BAB nos recursos, prova por demonstração |
 | Gatilho principal | Especificidade + demonstração (tela real). Apoio: aversão à perda (lead pago esquecido) e autoridade |
@@ -38,8 +38,8 @@ Leitura rápida para quem for diagramar:
 | 6 | Rastrear, automatizar, disparar | O que eu levo (parte 2)? | "Isso existe em outras ferramentas, o que muda é o que está embaixo" |
 | 7 | Diferencial | Por que o Luma e não outro? | "Quem construiu isto?" |
 | 8 | Autoridade | Por que acreditar? | "Para quem serve" |
-| 9 | Para quem é / não é | É para mim? | "Se é você, falta o risco" |
-| 10 | Como começar | Quanto custa, qual o risco? | "Ainda tem dúvida?" |
+| 9 | Para quem é / não é | É para mim? | "Se é você, falta ver como entrar" |
+| 10 | Como entrar | Como eu entro e o que levo? | "Ainda tem dúvida?" |
 | 11 | FAQ | E se eu tiver dúvida? | "Respondidas as dúvidas, a escolha é sua" |
 | 12 | Última chamada | Qual caminho eu escolho? | CTA final |
 
@@ -59,14 +59,13 @@ Leitura rápida para quem for diagramar:
 
 **Layout:** mobile-first (375 px). Container desktop 1120 px. Cartões com cantos de 16 px e sombra suave, como o app. Espaço generoso entre dobras (80 px desktop, 56 px mobile).
 
-**Botão CTA:** violeta da marca, texto branco, 56 px de altura, largura total no mobile, seta à direita. Todos os CTAs levam à **mesma ação** e têm o **mesmo texto**: "Quero criar minha conta". Barra fixa de CTA no mobile aparece depois que o hero sai da tela.
+**Botão CTA:** violeta da marca, texto branco, 56 px de altura, largura total no mobile, seta à direita. Todos os CTAs levam à **mesma ação** e têm o **mesmo texto**: "Quero entrar na lista de espera". Barra fixa de CTA no mobile aparece depois que o hero sai da tela.
 
 **Menu fixo (topo):** logo à esquerda; âncoras "Como funciona", "O que tem dentro", "Perguntas"; CTA à direita. No mobile: logo + CTA (sem menu hambúrguer).
 
 **Velocidade (requisito, não desejo):**
 - Meta: LCP abaixo de 2,5 s no celular 4G, CLS abaixo de 0,1.
 - Imagens em WebP ou AVIF, com `srcset` (mobile 640 px, desktop 1280 px), dimensões declaradas, `loading="lazy"` abaixo da primeira dobra. A imagem do hero tem `fetchpriority="high"` e pré-carregamento.
-- Vídeo da demonstração: só o pôster carrega; o player entra ao clicar.
 - Sem biblioteca de animação pesada. Animações apenas de entrada suave (opacidade e 12 px de deslocamento), desligadas com `prefers-reduced-motion`.
 - Fonte variável hospedada junto, com `font-display: swap`.
 
@@ -78,7 +77,7 @@ Leitura rápida para quem for diagramar:
 3. **Recortar, não encolher.** A tela inteira do app fica ilegível no celular. Em cada imagem há um "recorte mobile" indicado.
 4. **Moldura:** navegador minimalista (barra cinza clara, três pontos, **sem URL**) para telas desktop; moldura de celular genérica (sem marca de fabricante) para telas de conversa. Sombra suave, cantos arredondados.
 5. **Anotações (callouts):** círculos e rótulos curtos em violeta da marca, no máximo 3 por imagem, desenhados pelo designer por cima. Anotação não é tela do app: não deve parecer botão clicável.
-6. **O que NÃO pode aparecer em nenhuma imagem** (não existe hoje): agente de IA respondendo, tela de planos ou preços, "convidar atendente", relatório por atendente, Instagram/Messenger/Telegram, selo "tempo real".
+6. **O que NÃO pode aparecer em nenhuma imagem** (não existe hoje): agente de IA, tela de planos ou preços, relatório por atendente, Instagram/Messenger/Telegram, selo "tempo real".
 7. Entregar cada imagem em 2 versões (desktop e recorte mobile) e informar o peso final.
 
 ### Preparar a conta demonstração (antes das capturas)
@@ -92,7 +91,7 @@ Leitura rápida para quem for diagramar:
 ## 2. CABEÇALHO FIXO
 
 ```
-LOGO | Como funciona · O que tem dentro · Perguntas | [Quero criar minha conta]
+LOGO | Como funciona · O que tem dentro · Perguntas | [Quero entrar na lista de espera]
 ```
 
 ---
@@ -105,14 +104,14 @@ H1: Cada conversa do WhatsApp vira um card no funil, com o anúncio de onde veio
 
 H2: O Luma Chat junta caixa de entrada, funil de vendas e follow-up na API oficial do WhatsApp. Cada lead tem etapa e próximo passo, e você vê de qual anúncio ele veio.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
-MICROCOPY (abaixo do botão): Entre com Google ou e-mail. Sem cartão de crédito. `[CONFIRMAR: continua valendo no lançamento]`
+MICROCOPY (abaixo do botão): Deixe seus dados e avisamos quando o acesso for liberado.
 
 SELOS (3, em linha no desktop, empilhados no mobile):
 - API oficial da Meta, sem QR Code
 - Seu número continua no app do celular
-- Sem cobrança do Luma no lançamento `[CONFIRMAR]`
+- Conexão guiada, passo a passo
 
 NOTA VISUAL IMG-01 (imagem do hero)
 - **Tipo:** composição de produto (captura real + mockup de celular). É a imagem mais importante da página.
@@ -149,7 +148,7 @@ E quando alguém pergunta qual anúncio trouxe quem comprou, a resposta está es
 
 DESTAQUE (frase em caixa, tipografia maior): O anúncio continua gastando. A conversa continua esfriando.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: Isso não é falta de esforço do time. É falta de um lugar onde cada conversa tenha etapa, histórico e próximo passo. Você provavelmente reconhece pelo menos uma destas cenas.
 
@@ -177,7 +176,7 @@ BULLETS (6 cenas; cada uma é um cartão):
 VIRADA (frase grande, centralizada):
 Você não precisa de mais um aplicativo para abrir. Você precisa de um processo em que cada conversa já nasce com etapa, histórico e próximo passo.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: É isso que o Luma Chat organiza, em três movimentos.
 
@@ -197,15 +196,15 @@ KICKER: Como funciona
 H2: Do clique no anúncio ao card ganho, em três movimentos
 
 PASSO 1: **Conecte seu número oficial.**
-Pelo botão da Meta, você conecta o número que já usa no aplicativo WhatsApp Business do celular, ou um número novo. O app continua funcionando no seu celular, e as conversas recentes e os contatos do aplicativo podem vir junto. `[CONFIRMAR: provado com número real]`
+Pelo botão da Meta, você conecta o número que já usa no aplicativo WhatsApp Business do celular, ou um número novo. O app continua funcionando no seu celular, e as conversas recentes e os contatos do aplicativo podem vir junto.
 
 PASSO 2: **A conversa vira card.**
 Chegou mensagem de quem ainda não está no funil? O Luma cria o contato, abre a conversa e coloca o card na primeira etapa. Se a pessoa veio de um anúncio que leva ao WhatsApp, a origem fica salva no contato.
 
 PASSO 3: **O funil trabalha com você.**
-Mova o card de etapa e o Luma pode marcar uma tag, avisar outro sistema ou iniciar um fluxo de mensagens. Card parado na etapa por mais de 24 horas? Dá para disparar o próximo passo sozinho. `[CONFIRMAR: motor de automação em produção]`
+Mova o card de etapa e o Luma pode marcar uma tag, avisar outro sistema ou iniciar um fluxo de mensagens. Card parado na etapa por mais de 24 horas? Dá para disparar o próximo passo sozinho.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: Agora, o que existe dentro de cada passo.
 
@@ -227,16 +226,17 @@ H2: Atenda, organize e não perca o fio da conversa
 
 BLOCO 5A — CAIXA DE ENTRADA
 H3: Todas as conversas num lugar só
-CORPO: Abertas, pendentes e resolvidas. Texto, áudio, imagem e documento. Nota interna que o cliente não vê. Ao assumir uma conversa, a automação pausa para você falar sem atropelo. E, fora da janela de 24 horas da Meta, o Luma bloqueia o texto livre e oferece o template aprovado, para você não esbarrar na regra.
+CORPO: Sua equipe inteira atende no mesmo lugar. Abertas, pendentes e resolvidas. Texto, áudio, imagem e documento. Nota interna que o cliente não vê. Ao assumir uma conversa, a automação pausa para você falar sem atropelo. E, fora da janela de 24 horas da Meta, o Luma bloqueia o texto livre e oferece o template aprovado, para você não esbarrar na regra.
 BULLETS:
 - Assuma, marque como pendente ou resolva com um clique
 - Responda com template quando a janela fechou
 - Grave áudio direto na conversa
+- Vários atendentes na mesma conta, cada um com as suas conversas
 
 NOTA VISUAL IMG-05 (texto à esquerda, imagem à direita; alternar o lado nos blocos seguintes)
 - **Tipo:** captura real, desktop, moldura de navegador.
 - **Tela:** `/app`, Caixa de entrada, conta demo, tema claro.
-- **Estado:** lista de conversas com abas Abertas/Pendentes/Resolvidas e 6 conversas; conversa aberta com a Camila: mensagem do cliente, uma mensagem de áudio, resposta do atendente, e **uma nota interna em fundo amarelo** ("Ligar quando abrir a turma de março"). Botões Assumir, Pendente e Resolver visíveis no topo. Painel do contato à direita.
+- **Estado:** lista de conversas com abas Abertas/Pendentes/Resolvidas e 6 conversas; conversa aberta com a Camila: mensagem do cliente, uma mensagem de áudio, resposta do atendente, e **uma nota interna em fundo amarelo** ("Ligar quando abrir a turma de março"). Botões Assumir, Pendente e Resolver visíveis no topo. Painel do contato à direita. Se a tela mostrar o responsável da conversa, usar 2 atendentes fictícios (Paula e Diego).
 - **Anotações (3):** "Nota interna: só a equipe vê" (na nota amarela); "Assumir pausa a automação" (no botão); "Janela de 24 h" (no compositor).
 - **Inset (recorte pequeno sobreposto no canto inferior direito):** compositor de uma conversa com a janela fechada, mostrando o aviso do sistema e o botão **Enviar template**. É a prova de que o Luma protege o usuário da regra da Meta.
 - **Recorte mobile:** só a conversa aberta (sem a lista), com a nota amarela e o inset.
@@ -258,7 +258,7 @@ NOTA VISUAL IMG-06 (imagem à esquerda, texto à direita)
 
 BLOCO 5C — FUNIL
 H3: Um funil por processo, com o valor de cada etapa à vista
-CORPO: Kanban com quantidade e soma em R$ por etapa. Crie quantos funis precisar. As etapas de agendamento, ganho e perda pedem o dado certo na hora: a data da call, o valor final, o motivo da perda. No fim do mês você sabe por que perdeu, não só quanto.
+CORPO: Kanban com quantidade e soma em R$ por etapa. Crie quantos funis precisar e distribua os leads novos entre os atendentes por porcentagem ou por tag. As etapas de agendamento, ganho e perda pedem o dado certo na hora: a data da call, o valor final, o motivo da perda. No fim do mês você sabe por que perdeu, não só quanto.
 
 NOTA VISUAL IMG-07 (texto à esquerda, imagem à direita)
 - **Tipo:** captura real, desktop, moldura de navegador, tela cheia do funil.
@@ -281,7 +281,7 @@ NOTA VISUAL IMG-08 (imagem à esquerda, texto à direita)
 - **Recorte:** cortar o espaço vazio. Foco nas tags, nos campos e no histórico.
 - **Proporção:** 4:3. **Alt:** "Ficha de contato com tags, campos personalizados e histórico de ações".
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: Atendimento organizado é metade do caminho. A outra metade é saber de onde veio e fazer o funil andar sozinho.
 
@@ -309,7 +309,7 @@ NOTA VISUAL IMG-09 (largura total; é a imagem-prova do diferencial de rastreio)
 
 BLOCO 6B — AUTOMAÇÃO E FOLLOW-UP
 H3: Follow-up que não depende de lembrar
-CORPO: Monte o fluxo arrastando blocos: mensagem com botões, espera, espera até um horário, etiqueta, chamar atendente, pedido de saída e sorteio de caminhos para testar duas versões. Uma palavra-chave pode iniciar o fluxo. E, quando você assume a conversa, a automação pausa. `[CONFIRMAR: cada bloco citado executa em produção]`
+CORPO: Monte o fluxo arrastando blocos: mensagem com botões, pergunta que espera a resposta, espera até um horário, condição por tag, lista ou etapa do funil, mover o card, chamar atendente e sorteio de caminhos para testar duas versões. Uma palavra-chave pode iniciar o fluxo, e uma etapa do funil também. Quando você assume a conversa, a automação pausa.
 
 NOTA VISUAL IMG-10 (imagem à esquerda, texto à direita)
 - **Tipo:** captura real do editor, desktop, moldura de navegador.
@@ -333,7 +333,7 @@ NOTA VISUAL IMG-11 e IMG-12 (duas imagens lado a lado no desktop, empilhadas no 
 - **Anotações:** uma por imagem ("Aprovado pela Meta" em IMG-11; "Quem comprou fica de fora" em IMG-12).
 - **Proporção:** 4:3 cada. **Alt:** IMG-11 "Editor de template de WhatsApp com prévia e status aprovado"; IMG-12 "Montagem de transmissão por tags e relatório de entrega".
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: Muitas ferramentas oferecem partes disso. O que muda no Luma é o que está por baixo.
 
@@ -358,7 +358,7 @@ BLOCO "ANTES E DEPOIS" (comparação sem citar marcas):
 - **Antes:** uma ferramenta para atender, outra para disparar, outra para o funil e uma planilha para guardar a origem. Tudo colado na mão.
 - **Depois:** o Luma Chat: atendimento, funil, disparo, automação e origem do lead no mesmo lugar.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
 PONTE: Uma ferramenta assim nasce de uma necessidade real. Veja de quem.
 
@@ -381,34 +381,20 @@ KICKER: Quem construiu
 H2: Feito por quem vive de tráfego pago e de WhatsApp
 
 CORPO:
-Prazer, sou o Eduardo. Sou engenheiro químico formado pela UFPE e trabalho com tráfego pago, rastreamento e automação desde 2020. Já gerenciei mais de R$ 20 milhões em mídia. `[CONFIRMAR: atualizar o número]`
+Sou o Eduardo Mezzavilla, engenheiro químico formado pela UFPE. Trabalho com tráfego pago, rastreamento e automação desde 2020 e já gerenciei mais de R$ 20 milhões em mídia.
 
-O Luma Chat nasceu como ferramenta de uso interno. Eu usava ferramentas diferentes para atender, para disparar e para acompanhar o funil, e queria ver tudo isso num lugar só, com a origem do anúncio junto. `[CONFIRMAR: história aprovada pelo Eduardo]`
+O Luma Chat nasceu como ferramenta de uso interno: atendimento no WhatsApp e funil de vendas no mesmo lugar, com a origem do anúncio junto de cada contato.
 
-Ele ainda é um produto novo e muda toda semana. Eu uso, corrijo o que aparece e publico a melhoria. Quem entra agora entra cedo, e pode me dizer o que falta. `[CONFIRMAR: canal de contato e promessa de resposta]`
+CTA: Quero entrar na lista de espera
 
-DESTAQUE: Veja o Luma por dentro, em 90 segundos.
+PONTE: Se isso faz sentido para a sua operação, veja se o Luma é para você.
 
-CTA: Quero criar minha conta
-
-PONTE: Se isso faz sentido para a sua operação, falta saber se o Luma é para você.
-
-NOTA VISUAL IMG-14 (foto + vídeo, lado a lado)
-- **Foto do Eduardo (a fornecer por ele):** retrato do peito para cima, luz natural, fundo neutro escuro ou o escritório real dele, olhar para a câmera, roupa casual-profissional, sem pose de guru, sem fundo de estúdio genérico. Recorte quadrado 1:1 (400 px). Tratamento: cantos de 20 px e uma moldura fina de violeta. Se não houver foto, **não usar foto de banco de imagem**: deixar o espaço para a foto dele.
-- **Vídeo de demonstração (a gravar):** pôster 16:9 com um **recorte do funil** (IMG-07) escurecido a 40%, botão de play grande em círculo violeta no centro e o texto "Veja o Luma por dentro · 1:30" no canto inferior esquerdo. Só o pôster carrega; o vídeo entra ao clicar.
-- **Selos de autoridade abaixo da foto (3 chips de texto, sem logos de terceiros):** "Tráfego pago desde 2020" · "Mais de R$ 20 milhões em mídia" · "Engenharia Química, UFPE".
-- **Roteiro sugerido do vídeo de 90 s (tela do app + voz do Eduardo):**
-
-| Tempo | Visual | Fala |
-|---|---|---|
-| 0:00–0:10 | Mensagem chegando no Luma | "Essa mensagem veio de um anúncio. Olha o que acontece." |
-| 0:10–0:30 | Card nascendo no funil; abrir a ficha com a origem | "Ela já virou card, e eu vejo de qual anúncio veio." |
-| 0:30–0:50 | Responder, nota interna, assumir | "Respondo aqui, e o celular continua funcionando." |
-| 0:50–1:10 | Arrastar o card; janela de ganho; gatilho de etapa | "Cada etapa pode disparar uma ação sozinha." |
-| 1:10–1:25 | Transmissão com tags e relatório | "E disparo só para quem importa, com o resultado na tela." |
-| 1:25–1:30 | Tela de criar conta | "Cria a conta e testa." |
-
-- **Alt:** foto "Eduardo Mezzavilla, criador do Luma Chat"; pôster "Vídeo de demonstração do Luma Chat".
+NOTA VISUAL IMG-14 (revisada: sem foto e sem vídeo)
+- **Tipo:** faixa de texto com três números grandes, sem imagem e sem logotipo de terceiros.
+- **Layout:** à esquerda o H2 e o CORPO; à direita (desktop) três "chips numéricos" empilhados; no mobile, os chips em linha abaixo do texto, rolagem horizontal desligada (quebram em 2 linhas se precisar).
+- **Chips:** "Desde 2020" com legenda "tráfego pago e rastreamento" · "+ R$ 20 mi" com legenda "em mídia gerenciada" · "UFPE" com legenda "Engenharia Química". Número em 36 px (violeta da marca), legenda em 14 px (cinza).
+- **Não usar:** foto, vídeo, depoimento, selo de "clientes atendidos" ou qualquer número de uso do Luma.
+- **Proporção:** faixa de largura total, altura livre.
 
 ---
 
@@ -418,21 +404,19 @@ H2: O Luma é para você se... e não é se...
 
 LISTA "É para você se":
 - Você recebe lead no WhatsApp, de anúncio, formulário ou indicação, e quer processo no lugar de improviso.
-- Vende infoproduto, serviço, clínica ou negócio local por conversa. `[CONFIRMAR segmentos]`
+- Precisa de um CRM ligado ao WhatsApp oficial, qualquer que seja o seu segmento.
+- Tem uma equipe atendendo e quer todo mundo no mesmo lugar.
 - Quer saber qual anúncio traz venda, não só conversa.
 - Aceita as regras do WhatsApp oficial: templates aprovados, permissão de marketing e janela de 24 horas.
-- Topa criar um app na Meta uma única vez. O guia dentro do Luma mostra clique a clique.
 
 LISTA "Não é para você se":
 - Quer disparar para lista comprada ou sem autorização.
 - Quer usar WhatsApp não oficial, por QR Code.
 - Precisa de Instagram, Messenger ou Telegram na mesma caixa. Hoje o Luma é só WhatsApp.
-- Precisa de um robô de IA respondendo sozinho agora. Isso ainda está no plano.
-- Precisa de vários atendentes ou de várias empresas numa mesma tela. `[CONFIRMAR: ver pergunta 3]`
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
-PONTE: Se você se reconheceu na primeira lista, falta só ver o que custa e qual o risco.
+PONTE: Se você se reconheceu na primeira lista, falta ver como entrar.
 
 NOTA VISUAL IMG-—  (sem imagem nova)
 - **Layout:** duas colunas de cartões. Esquerda, fundo branco com borda violeta e ícones de "check" violeta. Direita, fundo cinza claro com ícones de "x" cinza (não vermelho: a lista não é punição, é filtro honesto).
@@ -440,19 +424,20 @@ NOTA VISUAL IMG-—  (sem imagem nova)
 
 ---
 
-## DOBRA 10 — COMO COMEÇAR (oferta, risco e o que você leva)
+## DOBRA 10 — COMO ENTRAR
 
-KICKER: Comece hoje
+KICKER: Como entrar
 
-H2: Sem cartão e sem limite de contatos durante o lançamento `[CONFIRMAR]`
+H2: Entre na lista de espera e receba o acesso ao Luma Chat
 
-CORPO:
-Durante o lançamento, o Luma Chat não cobra assinatura nem limita contatos, conversas ou números. Você paga à Meta apenas o que ela cobra pelo uso da API, direto na sua conta de WhatsApp Business. O Luma não intermedeia nem acrescenta taxa sobre isso.
+CORPO (3 passos, numerados):
+1. **Deixe seus dados.** Leva um minuto.
+2. **Avisamos quando o seu acesso for liberado.**
+3. **Você conecta o número com o guia passo a passo**, dentro do próprio Luma.
 
-`[CONFIRMAR: política para quem entra agora quando os planos pagos começarem. Sugestão de frase, só se for verdade: "Quando os planos chegarem, quem já estiver dentro será avisado antes."]`
-
-LISTA "Ao criar a conta, você leva":
+LISTA "Ao entrar, você leva":
 - Caixa de entrada com texto, áudio, imagem e documento
+- Equipe atendendo no mesmo lugar, com distribuição de leads
 - Funil kanban, com quantos funis precisar
 - Contatos com tags, listas e campos personalizados
 - Origem do anúncio guardada no contato
@@ -463,21 +448,21 @@ LISTA "Ao criar a conta, você leva":
 - Guia clique a clique para conectar o número à Meta
 
 REDUÇÃO DE RISCO (3 linhas curtas):
-- Sem cartão. Sem contrato.
-- Seu número continua no aplicativo do celular. `[CONFIRMAR: o que acontece ao desconectar o canal]`
+- Entrar na lista não obriga a nada.
+- Seu número continua no aplicativo do celular.
 - Cada conta é isolada, e seus dados não aparecem para outras contas.
 
-CTA (principal, maior): Quero criar minha conta
+CTA (principal, maior): Quero entrar na lista de espera
 
-MICROCOPY: Leva cerca de um minuto para criar a conta. A conexão do número é feita depois, com o guia. `[CONFIRMAR: tempo]`
+MICROCOPY: Deixe seus dados e avisamos quando o acesso for liberado.
 
 PONTE: Ainda tem dúvida? Estas são as perguntas que mais fazem.
 
-NOTA VISUAL IMG-15 (cartão da oferta)
+NOTA VISUAL IMG-15 (cartão de entrada)
 - **Tipo:** cartão grande e centralizado, fundo branco, borda violeta de 2 px, sombra média; é o ponto de maior peso visual da página depois do hero.
-- **Conteúdo do cartão:** o H2, a lista "você leva" em duas colunas com check violeta, e o botão CTA no rodapé.
-- **Imagem de apoio (ao lado, desktop):** recorte real do guia **"Criar o app na Meta e conectar o número"** (central de ajuda do app, rota `/ajuda`): a página do artigo com **uma** das imagens de passo à vista (por exemplo `usuario-do-sistema-acesso-total.webp`), com legenda "Guia dentro do Luma, clique a clique". **Mascarar IDs, nomes e tokens.** Mensagem: conectar é guiado, não é um abismo técnico. Proporção 4:3.
-- **Não colocar** preço, risco de plano pago nem selo "grátis" em destaque de fita/etiqueta; o texto da oferta é sóbrio.
+- **Conteúdo do cartão:** o H2, os 3 passos em linha (círculos numerados 1, 2, 3 ligados por linha tracejada), a lista "você leva" em duas colunas com check violeta e o botão CTA no rodapé.
+- **Imagem de apoio (ao lado, desktop):** recorte real do guia **"Criar o app na Meta e conectar o número"** (central de ajuda do app, rota `/ajuda`): a página do artigo com **uma** imagem de passo à vista (por exemplo `usuario-do-sistema-acesso-total.webp`), com legenda "Guia dentro do Luma, clique a clique". **Mascarar IDs, nomes e tokens.** Mensagem: conectar é guiado. Proporção 4:3.
+- **Não colocar** preço, plano, selo de "grátis" ou qualquer faixa de oferta. O cartão é sóbrio.
 - **Alt:** "Guia passo a passo para conectar o número do WhatsApp dentro do Luma Chat".
 
 ---
@@ -486,31 +471,31 @@ NOTA VISUAL IMG-15 (cartão da oferta)
 
 H2: Perguntas que costumam aparecer
 
-**1. Preciso de um número novo?**
-Não necessariamente. Você pode conectar o número que já usa no aplicativo WhatsApp Business do celular, e o aplicativo continua funcionando. Também dá para conectar um número novo.
+**1. Preciso de um número novo? Como conecto?**
+Não necessariamente. Você pode conectar o número que já usa no aplicativo WhatsApp Business do celular, e o aplicativo continua funcionando. Também dá para conectar um número novo. A conexão é feita pelo botão da Meta, com um guia passo a passo e imagens de cada tela dentro do Luma.
 
-**2. É difícil conectar?**
-Exige criar um app na Meta, uma única vez. O Luma traz o guia clique a clique, com imagens de cada tela. Se travar em algum passo, `[CONFIRMAR: canal de ajuda]`.
+**2. Como funciona a lista de espera?**
+Você deixa seus dados e avisamos quando o seu acesso for liberado. Entrar na lista não obriga a nada.
 
-**3. Quanto custa?**
-No lançamento, o Luma Chat não cobra assinatura e não limita contatos, conversas ou números `[CONFIRMAR]`. A Meta cobra pelo uso da API conforme a tabela dela, na sua conta de WhatsApp Business. O Luma não intermedeia isso.
+**3. Posso usar o celular e o Luma ao mesmo tempo?**
+Pode. O que você enviar pelo celular aparece no Luma como "pelo celular". Pelas regras da Meta, o aplicativo precisa estar atualizado e ser aberto de tempos em tempos, e grupos não funcionam nesse modo.
 
-**4. Posso usar o celular e o Luma ao mesmo tempo?**
-Pode. O que você enviar pelo celular aparece no Luma como "pelo celular". Pelas regras da Meta, o aplicativo precisa estar atualizado e ser aberto ao menos a cada 14 dias, e grupos não funcionam nesse modo.
-
-**5. Posso mandar mensagem para qualquer contato?**
+**4. Posso mandar mensagem para qualquer contato?**
 Não. Fora da janela de 24 horas, só com template aprovado pela Meta, e mensagem de marketing exige autorização do contato. O Luma bloqueia texto livre fora da janela e deixa de fora das transmissões quem pediu para sair. Garantir a permissão dos contatos é responsabilidade de quem envia.
 
-**6. Tem inteligência artificial?**
-Ainda não responde conversas. Está no plano: agentes que usam a chave do seu próprio provedor de IA e param quando uma pessoa assume. `[CONFIRMAR: manter no roadmap público ou omitir]`
+**5. Funciona para equipe?**
+Funciona. Vários atendentes atendem na mesma conta, assumem conversas, e os leads novos podem ser distribuídos entre eles por porcentagem ou por tag.
 
-**7. Meus dados ficam seguros?**
+**6. Serve para o meu tipo de negócio?**
+Serve para qualquer negócio que vende e atende pelo WhatsApp e precisa de um CRM com a API oficial.
+
+**7. Conecta com outros sistemas?**
+Conecta. Webhooks de entrada recebem leads de formulários, n8n, Make ou Zapier, e webhooks de saída assinados avisam o seu sistema quando algo muda no funil.
+
+**8. Meus dados ficam seguros?**
 Cada conta é isolada no banco, então uma conta não enxerga os dados de outra. Tokens e chaves ficam criptografados no servidor. Há política de privacidade, termos e página para pedir exclusão de dados.
 
-**8. Funciona para mais de um atendente?**
-`[CONFIRMAR: decisão do Eduardo. Hoje o convite de membros ainda não existe.]` Texto honesto se não existir: "A conta hoje é pensada para uma operação enxuta. O convite de atendentes está no plano. Se isso é essencial para você, me diga e eu priorizo."
-
-CTA (abaixo do FAQ): Quero criar minha conta
+CTA (abaixo do FAQ): Quero entrar na lista de espera
 
 PONTE: Respondidas as dúvidas, a escolha é só sua.
 
@@ -529,9 +514,9 @@ CAMINHO A (cartão cinza, texto atenuado):
 CAMINHO B (cartão branco com borda violeta, destacado):
 **Colocar cada conversa num funil.** Com origem, etapa e próximo passo, a partir de hoje.
 
-CTA: Quero criar minha conta
+CTA: Quero entrar na lista de espera
 
-MICROCOPY: Entre com Google ou e-mail. Sem cartão de crédito. `[CONFIRMAR]`
+MICROCOPY: Deixe seus dados e avisamos quando o acesso for liberado.
 
 NOTA VISUAL IMG-16
 - **Tipo:** fundo com o degradê do logo (violeta `#9b5cff` para `#4a1bff`), com uma **textura sutil** do balão do logo (forma ampliada, 8% de opacidade) no canto direito. Logo em `logo-white.png` acima do H2.
@@ -545,8 +530,6 @@ NOTA VISUAL IMG-16
 
 - Logo (`logo-on-dark.png`).
 - Links: Termos · Privacidade · Exclusão de dados (rotas do app: `/termos`, `/privacidade`, `/exclusao-de-dados`).
-- Contato: `[CONFIRMAR: e-mail ou canal de suporte]`
-- Identificação: `[CONFIRMAR: razão social e CNPJ]`
 - **Aviso legal (obrigatório):**
   "O Luma Chat é uma ferramenta de atendimento e CRM. Não garante vendas nem resultados: o resultado depende da oferta, do atendimento e do investimento de cada negócio. WhatsApp é marca da Meta Platforms, Inc. O Luma Chat usa a API oficial do WhatsApp Business e não é afiliado, patrocinado nem endossado pela Meta. Os dados exibidos nas imagens desta página são fictícios."
 
@@ -554,7 +537,7 @@ NOTA VISUAL IMG-16
 
 ## 3. BARRA FIXA DE CTA (mobile)
 
-Aparece ao rolar além do hero, some perto do rodapé. Conteúdo: botão "Quero criar minha conta" em largura total, 56 px, sobre faixa branca com sombra superior suave. Respeitar a área segura do celular.
+Aparece ao rolar além do hero, some perto do rodapé. Conteúdo: botão "Quero entrar na lista de espera" em largura total, 56 px, sobre faixa branca com sombra superior suave. Respeitar a área segura do celular.
 
 ---
 
@@ -563,39 +546,53 @@ Aparece ao rolar além do hero, some perto do rodapé. Conteúdo: botão "Quero 
 | Campo | Texto | Caracteres |
 |---|---|---|
 | TITLE | Luma Chat: CRM e atendimento no WhatsApp oficial | 48 |
-| META DESCRIPTION | Cada conversa do WhatsApp vira um card no funil, com o anúncio de origem. Caixa de entrada, CRM e follow-up na API oficial. Crie sua conta. | 139 |
+| META DESCRIPTION | Cada conversa do WhatsApp vira um card no funil, com o anúncio de origem. Caixa de entrada, CRM e follow-up na API oficial. Entre na lista de espera. | 149 |
 | OG TITLE | Cada conversa do WhatsApp vira um card no funil | 47 |
 | OG DESCRIPTION | Caixa de entrada, CRM e automação na API oficial da Meta, com a origem do anúncio em cada contato. | 98 |
 | OG IMAGE (1200x630) | Fundo degradê da marca, logo branco no canto superior esquerdo, texto "Cada conversa do WhatsApp vira um card no funil." em 64 px, e à direita um recorte do funil (IMG-07) em moldura de navegador, inclinado 4°. Sem texto pequeno | – |
 
-Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApplication; **sem** campo de preço, até o Eduardo definir) e `FAQPage`.
+Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApplication; **sem** campo de preço ou oferta) e `FAQPage`.
 
 ---
 
-## 5. LISTA DE CTAs (todos levam a `{URL_CRIAR_CONTA}`)
+## 5. LISTA DE CTAs (todos levam a `{URL_LISTA_DE_ESPERA}`)
 
 | Posição | Texto | `data-cta` |
 |---|---|---|
-| Cabeçalho | Quero criar minha conta | `header` |
-| Dobra 1 | Quero criar minha conta | `d1-hero` |
-| Dobra 2 | Quero criar minha conta | `d2` |
-| Dobra 3 | Quero criar minha conta | `d3` |
-| Dobra 4 | Quero criar minha conta | `d4` |
-| Dobra 5 | Quero criar minha conta | `d5` |
-| Dobra 6 | Quero criar minha conta | `d6` |
-| Dobra 7 | Quero criar minha conta | `d7` |
-| Dobra 8 | Quero criar minha conta | `d8` |
-| Dobra 9 | Quero criar minha conta | `d9` |
-| Dobra 10 | Quero criar minha conta | `d10-oferta` |
-| Dobra 11 | Quero criar minha conta | `d11` |
-| Dobra 12 | Quero criar minha conta | `d12-final` |
-| Barra mobile | Quero criar minha conta | `bar-mobile` |
+| Cabeçalho | Quero entrar na lista de espera | `header` |
+| Dobra 1 | Quero entrar na lista de espera | `d1-hero` |
+| Dobra 2 | Quero entrar na lista de espera | `d2` |
+| Dobra 3 | Quero entrar na lista de espera | `d3` |
+| Dobra 4 | Quero entrar na lista de espera | `d4` |
+| Dobra 5 | Quero entrar na lista de espera | `d5` |
+| Dobra 6 | Quero entrar na lista de espera | `d6` |
+| Dobra 7 | Quero entrar na lista de espera | `d7` |
+| Dobra 8 | Quero entrar na lista de espera | `d8` |
+| Dobra 9 | Quero entrar na lista de espera | `d9` |
+| Dobra 10 | Quero entrar na lista de espera | `d10-entrada` |
+| Dobra 11 | Quero entrar na lista de espera | `d11` |
+| Dobra 12 | Quero entrar na lista de espera | `d12-final` |
+| Barra mobile | Quero entrar na lista de espera | `bar-mobile` |
 
-## 6. NOTAS DE RASTREIO
+## 6. NOTAS DE RASTREIO E PARÂMETROS DE URL
 
-- Evento `cta_click` com o parâmetro `position` (valor de `data-cta`). Eventos de rolagem a 25, 50, 75 e 100%. Evento `video_play` no pôster da demonstração. Evento `faq_open` com o número da pergunta.
-- Repassar `utm_*`, `fbclid` e demais parâmetros da URL da página para `{URL_CRIAR_CONTA}`. `[CONFIRMAR: o app hoje não guarda UTM no cadastro; sem isso não dá para ligar anúncio a conta criada. Ver pergunta 9]`
-- Pixel da Meta: `ViewContent` ao carregar a página. O evento de cadastro concluído depende do app (`[CONFIRMAR]`).
+**Regra (decisão do Eduardo):** todo botão com `data-cta` monta o próprio link com o destino `{URL_LISTA_DE_ESPERA}` **mais todos os parâmetros da URL atual da página** (`utm_*`, `fbclid`, `gclid` e qualquer outro). Se o destino já tiver um parâmetro, o do destino prevalece. Vale para o cabeçalho, as 12 dobras e a barra mobile. Sugestão de implementação (JS simples, sem biblioteca):
+
+```html
+<script>
+document.querySelectorAll('[data-cta]').forEach(function (a) {
+  var d = new URL(a.getAttribute('href'), location.href);
+  new URLSearchParams(location.search).forEach(function (v, k) {
+    if (!d.searchParams.has(k)) d.searchParams.set(k, v);
+  });
+  a.href = d.toString();
+});
+</script>
+```
+
+- Se a lista de espera for um formulário em outro endereço, os parâmetros chegam na URL dele. O formulário precisa de **campos ocultos** (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`) para gravá-los junto do cadastro.
+- Evento `cta_click` com o parâmetro `position` (valor de `data-cta`). Eventos de rolagem a 25, 50, 75 e 100%. Evento `faq_open` com o número da pergunta.
+- Pixel da Meta: `ViewContent` ao carregar a página; `Lead` quando o cadastro na lista de espera for concluído (disparado na página de destino ou de obrigado).
 
 ---
 
@@ -616,8 +613,8 @@ Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApp
 | IMG-11 | Dobra 6C | Captura + inset | `/app/templates/novo` |
 | IMG-12 | Dobra 6C | Captura + inset | `/app/transmissoes/nova` |
 | IMG-13 | Dobra 7 | Diagrama antes/depois | Criar |
-| IMG-14 | Dobra 8 | Foto + pôster de vídeo | Eduardo fornece; vídeo a gravar |
-| IMG-15 | Dobra 10 | Cartão + recorte do guia | Central de ajuda mascarada |
+| IMG-14 | Dobra 8 | Faixa de texto com 3 números (sem foto, sem vídeo) | Criar |
+| IMG-15 | Dobra 10 | Cartão de entrada + recorte do guia | Central de ajuda mascarada |
 | IMG-16 | Dobra 12 | Fundo degradê | Criar |
 | OG | Compartilhamento | 1200x630 | Criar |
 
@@ -626,28 +623,20 @@ Dados estruturados: `Organization`, `SoftwareApplication` (categoria BusinessApp
 ## 8. CHECAGEM DE CONFORMIDADE
 
 - Sem promessa de venda ou resultado; aviso legal presente e com a ressalva de marca da Meta.
-- Nenhum depoimento, número de uso ou escassez inventados. Exemplo numérico da dobra 2 está declarado como hipótese.
-- Autoridade do Eduardo (R$ 20 milhões, desde 2020) vem da LP do Método ODR; `[CONFIRMAR]` se está atual.
-- Promessas só sobre o que existe (conferido no código e no mapa funcional de 06/12/2026). Itens fora: IA, convite de atendentes, API pública, envio de conversão à Meta. Eles aparecem só como "ainda não" (FAQ e "Não é para você").
-- Regras do WhatsApp oficial explicadas com honestidade (janela de 24 h, template, permissão de marketing).
-- Sem marcas de concorrentes. Sem uso do logotipo do WhatsApp como marca do produto.
+- Nenhum preço, depoimento, número de uso, vídeo, escassez ou "vagas limitadas" na página. O exemplo numérico da dobra 2 está declarado como hipótese.
+- Autoridade do Eduardo (R$ 20 milhões, desde 2020) vem da LP do Método ODR, texto dele.
+- Regras do WhatsApp oficial explicadas com honestidade (janela de 24 h, template, permissão de marketing), em tom curto para não virar objeção.
+- Sem marcas de concorrentes, sem IA, sem API pública. Sem uso do logotipo do WhatsApp como marca do produto.
 
 ---
 
-## 9. PERGUNTAS PARA O EDUARDO (por impacto; cada uma com o que assumi)
+## 9. DECISÕES DO EDUARDO (2026-12-08) E O QUE AINDA DEPENDE DELE
 
-1. **Ação da página.** Criar conta direto, lista de espera ou demonstração no WhatsApp? *Assumi criar conta.*
-2. **Preço e política.** Manter "sem cobrança no lançamento"? Até quando, e o que acontece com quem entra agora quando os planos começarem? *Assumi sem cobrança, sem frase sobre o futuro.*
-3. **Atendentes.** O convite de membros ainda não existe. Entra antes da página ir ao ar, ou usamos a resposta honesta do FAQ 8 e a linha em "Não é para você"? *Assumi honestidade.* Isso muda o hero se a resposta for "sim, vem aí".
-4. **Público principal.** Infoproduto, serviço e clínica, ou gestores de tráfego e agências também? (Agência hoje esbarra em "uma conta por usuário, sem seletor".) *Assumi infoproduto, serviço e clínica, sem agência.*
-5. **Motor de automação.** O mapa funcional diz que a automação só roda como fluxo de transmissão, mas o código já inicia por palavra-chave e por gatilho de etapa. O que roda de verdade em produção? Preciso disso para fechar as dobras 4 e 6B.
-6. **Coexistência.** Foi provada com número real? E a Meta exige que o app seja Tech Provider (dúvida aberta no ADR 0015)? Se exigir, o passo 1 e o FAQ 2 precisam mudar.
-7. **História e prova.** Aprova a história da dobra 8 (uso interno, ferramentas separadas)? Tem foto e topa gravar o vídeo de 90 s? Os números (R$ 20 milhões, desde 2020) estão atuais? Existe algum usuário que autorize depoimento ou número de uso?
-8. **Endereços e identificação.** URL final de cadastro, e-mail de suporte, razão social e CNPJ para o rodapé.
-9. **Atribuição do cadastro.** Hoje o app não guarda UTM nem `fbclid` no cadastro. Sem isso, você não liga anúncio a conta criada. Quer que eu escreva o pedido para esse ajuste?
-10. **IA e concorrentes.** Mostro IA como "no plano" no FAQ ou omito? Posso citar Kommo e ManyChat por nome em algum ponto? *Assumi: IA no plano, concorrentes sem nome.*
-11. **Texto do app.** A tela de login do app diz "caixa de entrada em tempo real", mas ela atualiza a cada 8 s, e lista "agentes de IA", que não existem. Quer que eu proponha texto alinhado?
+**Aplicadas nesta versão:** lista de espera como única ação; nenhum preço; equipe de atendentes como recurso; público amplo (todos que precisam de CRM e API oficial); automações e transmissões tratadas como funcionando; coexistência provada com número real; sem vídeo, sem foto, sem prova social; rodapé sem contato, razão social ou CNPJ; botões repassam todos os parâmetros da URL; sem concorrentes por nome; sem IA; texto do login do app fica como está.
 
----
+**Ainda depende de você ou do time:**
+1. `{URL_LISTA_DE_ESPERA}`: endereço do formulário da lista de espera, com campos ocultos para UTM e `fbclid` (seção 6).
+2. **Atendentes:** a página promete equipe atendendo e distribuição de leads. No app, o convite de membros ainda aparece como planejado. Entregar antes de a lista começar a ser liberada.
+3. O que o formulário pede (sugestão: nome, WhatsApp e e-mail) e como a pessoa é avisada quando o acesso abrir.
 
-Consultei: `CLAUDE.md`, `copy-preflight`, `tom-de-voz`, `funis`, `conformidade`, `copy/landing-pages.md`, `copy-pagina/estruturas.md`, `persuasao`, `eduardo-e-metodo-odr`, `lacunas-e-perguntas`; repositório `luma-chat` (README, produto, mapa funcional, guias de uso, decisões, CHANGELOG, código de recebimento e gatilhos, marca) | Pendências: preço e política (2), atendentes (3), motor de automação (5), coexistência real (6), história e prova (7), URL e rodapé (8).
+Consultei: `CLAUDE.md`, `copy-preflight`, `tom-de-voz`, `funis`, `conformidade`, `copy/landing-pages.md`, `copy-pagina/estruturas.md`, `persuasao`, `eduardo-e-metodo-odr`, `lacunas-e-perguntas`; repositório `luma-chat` (README, produto, mapa funcional, guias de uso, decisões, CHANGELOG, código de recebimento e gatilhos, marca) | Pendências: URL da lista de espera, convite de atendentes no app, campos do formulário.

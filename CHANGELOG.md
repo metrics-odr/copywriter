@@ -4,6 +4,7 @@ Uma linha por atualização. Formato: `AAAA-MM-DD | arquivo | o que mudou`.
 
 | Data | Arquivo | Mudança |
 |---|---|---|
+| 2026-12-08 | `entregas/luma-chat-pagina-de-vendas.md`, `contexto/clientes/luma-chat.md` | Página v2 com as decisões do Eduardo: lista de espera, sem preço, equipe de atendentes, público amplo, sem vídeo, prova social, IA e concorrentes; rodapé sem dados; parâmetros de URL nos botões. Substitui o CTA "criar conta" (SUPERADO). |
 | 2026-12-08 | `contexto/clientes/luma-chat.md`, `contexto/clientes/README.md`, `entregas/luma-chat-pagina-de-vendas.md` | Cliente novo Luma Chat (produto do Eduardo) a partir do repositório `luma-chat`: o que pode e o que não pode ser afirmado (MVP). Página de vendas em 12 dobras com instruções visuais para o web designer, SEO, CTAs, rastreio e 11 perguntas abertas. |
 | 2026-12-01 | `CLAUDE.md`, `contexto/conformidade.md`, `contexto/tom-de-voz.md`, `copy/emails.md`, `contexto/eduardo-prospeccao-clinicas.md` | Aprendizados: não alterar texto do Eduardo e fluxo de edição no Google Docs; conformidade para público médico (B2B) sem alertas dispensados; amostra de voz do e-mail 01; formato de e-mail de prospecção; pendência de autorização do print do Dr. Thiago. |
 | 2026-12-01 | `contexto/eduardo-prospeccao-clinicas.md` | E-mails 02, 03 e 04 da prospecção redigidos no Google Doc; e-mail 01 do Eduardo mantido intacto. |

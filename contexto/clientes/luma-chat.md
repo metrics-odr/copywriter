@@ -52,8 +52,19 @@ A do Eduardo (ver `contexto/tom-de-voz.md`): direto, específico, honesto sobre 
 - Não citar Kommo, ManyChat ou ActiveCampaign por nome sem autorização.
 - Escassez e bônus: nenhum real hoje. Não criar.
 
-## 7. Pendências
-Lista de perguntas em `entregas/luma-chat-pagina-de-vendas.md` (seção "Perguntas para o Eduardo").
+## 7. Decisões do Eduardo (2026-12-08)
+- Ação da página: **lista de espera**. Nenhum preço ou plano em peça pública.
+- **Equipe de atendentes: sim** (convite de membros ainda planejado no app; entregar antes de liberar o acesso).
+- Público: todos que precisam de CRM e API oficial do WhatsApp, sem segmento exclusivo.
+- Automações e transmissões: tratar como funcionando.
+- Coexistência provada com número real. Não gerar objeção: não mencionar Tech Provider; conexão apresentada como guiada.
+- Sem vídeo, sem foto, sem prova social. Sem IA e sem API pública em peça pública. Sem citar concorrentes.
+- Rodapé sem e-mail, razão social, CNPJ. Botões repassam todos os parâmetros da URL (UTM, fbclid etc.).
+- Texto de login do app: não alterar.
+SUPERADO (2026-12-08): "criar conta direto", "sem cobrança no lançamento" como argumento e "IA no plano" (itens da primeira versão da página).
+
+## 7.1 Pendências
+URL da lista de espera; convite de atendentes no app; campos do formulário.
 
 ## 8. Histórico
 - 2026-12-08: arquivo criado a partir da leitura do repositório `luma-chat` para a página de vendas.
