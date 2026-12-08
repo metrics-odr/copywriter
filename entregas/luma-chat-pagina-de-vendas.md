@@ -636,7 +636,7 @@ document.querySelectorAll('[data-cta]').forEach(function (a) {
 
 **Ainda depende de você ou do time:**
 1. `https://lumachat-crm.vercel.app/login`: endereço do formulário da lista de espera, com campos ocultos para UTM e `fbclid` (seção 6).
-2. **Atendentes:** a página promete equipe atendendo e distribuição de leads. No app, o convite de membros ainda aparece como planejado. Entregar antes de a lista começar a ser liberada.
+2. **Atendentes:** a página promete equipe e distribuição de leads. O convite de membros ainda é planejado no app; o Eduardo confirmou que não há problema (2026-12-08).
 3. O que o formulário pede (sugestão: nome, WhatsApp e e-mail) e como a pessoa é avisada quando o acesso abrir.
 
 Consultei: `CLAUDE.md`, `copy-preflight`, `tom-de-voz`, `funis`, `conformidade`, `copy/landing-pages.md`, `copy-pagina/estruturas.md`, `persuasao`, `eduardo-e-metodo-odr`, `lacunas-e-perguntas`; repositório `luma-chat` (README, produto, mapa funcional, guias de uso, decisões, CHANGELOG, código de recebimento e gatilhos, marca) | Pendências: URL da lista de espera, convite de atendentes no app, campos do formulário.

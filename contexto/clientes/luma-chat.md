@@ -64,7 +64,7 @@ A do Eduardo (ver `contexto/tom-de-voz.md`): direto, específico, honesto sobre 
 SUPERADO (2026-12-08): "criar conta direto", "sem cobrança no lançamento" como argumento e "IA no plano" (itens da primeira versão da página).
 
 ## 7.1 Pendências
-URL da lista de espera; convite de atendentes no app; campos do formulário.
+Texto do botão x tela de login (opção A ou B); gravar UTM no cadastro. Convite de atendentes: Eduardo disse que não é problema (2026-12-08), a página mantém a promessa de equipe.
 
 ## 8. Histórico
 - 2026-12-08: arquivo criado a partir da leitura do repositório `luma-chat` para a página de vendas.
